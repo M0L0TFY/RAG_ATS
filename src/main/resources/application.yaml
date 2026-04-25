@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: RAG-ATS
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+  #Ollama Config
+  ai:
+    ollama:
+      chat:
+        model: llama3.2
+      embedding:
+        model: nomic-embed-text
+      base-url: http://localhost:11434
+
+  #Postgres Config
+  datasource:
+    url: ${PG_URL}
+    username: ${PG_USER}
+    password: ${PG_PASSWORD}
+  #JPA Config
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+#Swagger Config
+springdoc:
+  swagger-ui:
+    tags-sorter: alpha
