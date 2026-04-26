@@ -11,20 +11,23 @@ spring:
   ai:
     ollama:
       chat:
-        model: llama3.2
+        model: llama3.2:1b
       embedding:
         model: nomic-embed-text
       base-url: http://localhost:11434
+    #pgvector Config
+    vectorstore:
+      pgvector:
+              index-type: hnsw
+              distance-type: cosine_distance
+              dimensions: 768
+              initialize-schema: true
 
   #Postgres Config
   datasource:
-    url: ${PG_URL}
-    username: ${PG_USER}
-    password: ${PG_PASSWORD}
-  #JPA Config
-  jpa:
-    hibernate:
-      ddl-auto: update
+    url: jdbc:postgresql://localhost:5432/ats_db
+    username: postgres
+    password: password
 
 #Swagger Config
 springdoc:
