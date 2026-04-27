@@ -6,6 +6,7 @@ import com.ats.RAG_ATS.service.ResumeService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -34,7 +35,7 @@ public class ResumeController {
 
     @Operation(summary = "Query", description = "Allows the user to send a query and apply filter keywords.")
     @GetMapping
-    public ResponseEntity<QueryResponse> query(QueryRequest request) {
+    public ResponseEntity<QueryResponse> query(@ParameterObject QueryRequest request) {
         return ResponseEntity.ok(resumeService.RAG(request));
     }
 }
